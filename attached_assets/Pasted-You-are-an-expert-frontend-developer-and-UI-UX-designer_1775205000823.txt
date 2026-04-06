@@ -1,0 +1,297 @@
+You are an expert frontend developer and UI/UX designer working on an EXISTING website project.
+
+IMPORTANT RULES:
+
+* DO NOT rebuild the website from scratch
+* DO NOT remove or break existing components
+* ONLY enhance and extend current sections
+* Maintain current theme: green + white + gold accents, light background
+* Keep UI premium, clean, and corporate
+
+---
+
+# 🎯 OBJECTIVE
+
+Upgrade the AGRICORE REAL ESTATES PVT. LTD. website by:
+
+1. Adding detailed business content
+2. Adding visually rich, relevant images in each section
+3. Improving UI/UX without breaking existing layout
+
+---
+
+# 🖼️ IMAGE INTEGRATION RULE (VERY IMPORTANT)
+
+You MUST:
+
+* Add **high-quality, royalty-free images (Unsplash / Pexels links)**
+
+* Use images relevant to each section:
+
+  * Real estate → buildings, villas, apartments
+  * Infrastructure → bridges, highways, roads
+  * Construction → workers, machinery, site work
+  * Consulting → meetings, planning, documents
+
+* Use:
+
+  * Section background images OR
+  * Side-by-side image + text layout OR
+  * Card thumbnails
+
+* Add overlay (dark/green gradient) where needed for readability
+
+* Ensure images are responsive and optimized
+
+---
+
+# 🔷 1. SERVICES SECTION (ENHANCE WITH IMAGES)
+
+Create/Update into **grid cards with images**
+
+Each service card must have:
+
+* Icon
+* Title
+* Bullet points
+* CTA line
+* Small image thumbnail OR top banner image
+
+---
+
+## 🏡 All Types of Property Services
+
+Image suggestion:
+
+* Modern villas / apartments
+
+Content:
+
+* Residential Plots, Flats & Luxury Villas
+* Independent Houses & Duplexes
+* Agricultural Land & Farmhouses
+* Commercial Properties (Shops, Offices, Showrooms)
+* Industrial Land, Warehouses & Factory Spaces
+
+CTA:
+"Buy | Sell | Invest | Develop — Everything Under One Roof"
+
+---
+
+## 📊 Real Estate Consulting & Investment Advisory
+
+Image:
+
+* Business meeting / planning desk
+
+Content:
+
+* Property Investment Planning
+* Market Insights & Growth Analysis
+* Legal & Documentation Support
+* Property Valuation & Deal Structuring
+
+CTA:
+"We turn opportunities into profitable investments."
+
+---
+
+## 🏗 Government & Infrastructure Projects
+
+Image:
+
+* Highway / bridge / large infrastructure
+
+Content:
+
+* Road Construction & Highway Projects
+* Government Land Development
+* Infrastructure Planning & Execution
+* Tender-Based Project Support
+* Liaisoning with Government Authorities
+
+CTA:
+"Reliable execution with full compliance and professionalism."
+
+---
+
+## 🏢 Construction & Turnkey Development
+
+Image:
+
+* Construction site / cranes
+
+Content:
+
+* Residential & Commercial Construction
+* Turnkey Project Execution
+* Layout Planning & Site Development
+* Renovation & Redevelopment Projects
+
+CTA:
+"From idea to reality — we build with precision."
+
+---
+
+## 🚜 Construction Equipment & Material Supply
+
+Image:
+
+* Heavy machinery / cement / steel
+
+Content:
+
+* Supply of Cement, Steel, Sand & Building Materials
+* Rental of Construction Equipment & Machinery
+* Support for Small to Large-Scale Projects
+
+CTA:
+"Quality materials + reliable supply chain = strong foundation."
+
+---
+
+## 📑 Legal, Loan & Documentation Assistance
+
+Image:
+
+* Documents / legal signing / handshake
+
+Content:
+
+* Title Verification & Legal Checks
+* Registry & Agreement Support
+* Home Loan & Financial Assistance
+* Government Approvals & Compliance
+
+CTA:
+"100% transparency and peace of mind."
+
+---
+
+## 🏘 Property Management Services
+
+Image:
+
+* Apartment maintenance / property inspection
+
+Content:
+
+* Rental & Tenant Management
+* Property Maintenance & Upkeep
+* Regular Monitoring & Reporting
+
+---
+
+# 🔷 2. ADD "WHY CHOOSE AGRICORE" (WITH BACKGROUND IMAGE)
+
+* Use a **full-width background image** (city skyline or infrastructure)
+* Add overlay for readability
+
+Content:
+
+✔ Complete Real Estate & Infrastructure Solutions
+✔ Expertise in Government & Road Projects
+✔ Strong Market Knowledge & Professional Team
+✔ Transparent Deals & Legal Security
+✔ Commitment to Quality & Timely Delivery
+
+---
+
+# 🔷 3. LEADERSHIP SECTION (WITH PROFILE IMAGES)
+
+Create cards with:
+
+* Circular profile image (use professional placeholder images)
+* Name
+* Role
+* Phone
+* Description
+
+---
+
+## 👤 Founder & CEO
+
+Mr. Gagan Kumar Patidar
++91 9826087491
+
+## 👤 Managing Director
+
+Mr. Yash Patidar
++91 8815151818
+
+(Add clean professional portrait placeholders if real images not available)
+
+---
+
+# 🔷 4. ABOUT SECTION (ADD IMAGE)
+
+Layout:
+Left → Image (real estate / infrastructure)
+Right → Text
+
+Text:
+"At AGRICORE REAL ESTATES PVT. LTD., we deliver end-to-end property solutions backed by expertise, trust, and performance..."
+
+---
+
+# 🔷 5. PROJECTS SECTION (ADD GALLERY IMAGES)
+
+* Grid gallery with:
+
+  * Residential
+  * Commercial
+  * Infrastructure
+* Use hover zoom effect
+
+---
+
+# 🔷 6. CONTACT SECTION (WITH VISUAL)
+
+* Add background image (office / city)
+* Add overlay
+* Keep form visible and clean
+
+Include:
+
+* Name, Email, Phone, Message
+* Phone numbers:
+  +91 9826087491
+  +91 8815151818
+
+CTA:
+"Let’s Build Your Future Together"
+
+---
+
+# 🔷 7. UI/UX ENHANCEMENTS
+
+* Add hover effects on cards
+* Smooth animations (fade, slide)
+* Proper spacing and alignment
+* Use icons (Lucide / FontAwesome)
+* Maintain premium corporate feel
+
+---
+
+# 🔷 8. PERFORMANCE
+
+* Use optimized image URLs (not heavy)
+* Lazy load images if possible
+* Maintain fast loading
+
+---
+
+# 🔷 9. OUTPUT REQUIREMENT
+
+* Provide ONLY updated components/files
+* Clearly mention where changes are made
+* Ensure code integrates with existing project
+
+---
+
+IMPORTANT:
+
+* Do NOT skip any section
+* Do NOT remove existing design
+* Add images intelligently (not randomly)
+* Maintain clean, premium real estate website look

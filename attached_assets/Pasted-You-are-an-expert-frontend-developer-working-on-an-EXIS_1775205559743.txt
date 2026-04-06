@@ -1,0 +1,143 @@
+You are an expert frontend developer working on an EXISTING React + Tailwind (or CSS) website.
+
+IMPORTANT:
+
+* DO NOT change layout or structure
+* DO NOT break responsiveness
+* ONLY update text colors where required
+
+---
+
+# 🎯 OBJECTIVE
+
+Replace **white text (text-white / #ffffff)** used in important UI areas with a **premium gold color** to enhance the luxury real estate look.
+
+---
+
+# 🎨 COLOR SPECIFICATION
+
+Use this gold palette:
+
+Primary Gold:
+#C9A646
+
+Hover Gold:
+#E6C200
+
+Soft Gold (optional for light areas):
+#D4AF37
+
+Gradient option (for headings):
+linear-gradient(90deg, #C9A646, #E6C200)
+
+---
+
+# 🔷 WHERE TO APPLY GOLD COLOR
+
+## 1. HERO SECTION (VERY IMPORTANT)
+
+* Replace large white heading text with gold:
+  "Cultivating Wealth"
+  "Through Visionary Spaces"
+
+* Apply:
+
+  * Either solid gold color
+  * OR gradient gold text (preferred for premium look)
+
+Ensure:
+
+* Text remains readable over background image
+* Add slight text-shadow if needed
+
+---
+
+## 2. NAVBAR
+
+* Keep normal links white
+* On hover → change to gold
+* Active menu item → gold
+
+---
+
+## 3. BUTTONS
+
+Primary Button:
+
+* Background: green
+* Text: gold OR white (test for best contrast)
+
+Secondary Button:
+
+* Border: gold
+* Text: gold
+* Hover: gold background + white text
+
+---
+
+## 4. SECTION HEADINGS
+
+* Convert major headings (Services, About, Leadership, etc.) to gold
+* Keep paragraph text normal (dark/black for readability)
+
+---
+
+## 5. ICONS & HIGHLIGHTS
+
+* Change important icons or highlights to gold accents
+* Do NOT overuse gold (keep premium feel)
+
+---
+
+# 🔷 IMPLEMENTATION DETAILS
+
+If using Tailwind:
+
+* Replace:
+  text-white → text-[#C9A646]
+
+* Add hover:
+  hover:text-[#E6C200]
+
+* For gradient text:
+  bg-gradient-to-r from-[#C9A646] to-[#E6C200] bg-clip-text text-transparent
+
+---
+
+If using CSS:
+
+* Create class:
+
+.gold-text {
+color: #C9A646;
+}
+
+.gold-gradient-text {
+background: linear-gradient(90deg, #C9A646, #E6C200);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+---
+
+# 🔷 DESIGN RULES
+
+* Maintain contrast and readability
+* Do NOT make entire website gold
+* Use gold mainly for:
+  headings, highlights, CTA emphasis
+* Keep balance: Green + White + Gold
+
+---
+
+# 🔷 OUTPUT REQUIREMENT
+
+* Show updated code snippets (only changed parts)
+* Mention which components/files are updated
+
+---
+
+IMPORTANT:
+Do not redesign.
+Do not change spacing/layout.
+Only upgrade color styling professionally.

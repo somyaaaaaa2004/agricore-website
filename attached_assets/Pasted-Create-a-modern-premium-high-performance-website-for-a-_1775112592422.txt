@@ -1,0 +1,183 @@
+Create a modern, premium, high-performance website for a real estate and infrastructure company named:
+
+"AGRICORE REAL ESTATES PVT LTD"
+
+Tagline: "Cultivating Wealth"
+
+---
+
+### 🎨 BRANDING & DESIGN STYLE
+
+- Primary Color: Deep Forest Green (#0B3D2E or similar)
+- Secondary Color: Rich Gold (#C8A96A or similar)
+- Accent: Soft beige / off-white for luxury feel
+- Style: Luxury + Minimal + Corporate + Nature-inspired
+- Theme: Blend of real estate, sustainability, and growth
+
+Use the provided company logo (green + gold with building + leaf concept) prominently in:
+- Navbar
+- Hero section
+- Footer
+
+Typography:
+- Headings: Elegant serif (luxury feel)
+- Body: Clean sans-serif (modern readability)
+
+---
+
+### 🧠 UX GOALS
+
+- Extremely smooth animations (Apple-level smoothness)
+- Easy navigation for all age groups
+- Clean layout, not cluttered
+- Fast loading and responsive (mobile-first)
+- Subtle hover animations and transitions
+
+---
+
+### 🏠 HOMEPAGE (VERY IMPORTANT)
+
+Create a visually stunning homepage with:
+
+#### Hero Section:
+- Fullscreen cinematic video background (real estate / architecture lifestyle)
+- Dark overlay with green tint
+- Text overlay:
+  - Heading: "Cultivating Wealth Through Visionary Spaces"
+  - Subheading: Short premium tagline
+- CTA buttons:
+  - "Explore Projects"
+  - "Contact Us"
+
+- Add smooth scroll animation indicator
+
+#### Sections:
+1. About Preview
+   - Short intro about company
+   - Elegant image + text layout
+
+2. Our Vision (Use provided images from reference site)
+   - Use images similar to Lodha-style premium visuals
+   - Parallax scrolling effect
+   - Text: Vision about sustainable and wealth-generating developments
+
+3. Services Highlight
+   - Real Estate Development
+   - Bridge Construction / Infrastructure
+   - Investment Opportunities
+   - Smart Urban Planning
+   - Use animated cards with hover effects
+
+4. Featured Projects
+   - Grid or carousel
+   - Show running, completed, upcoming
+   - Use glassmorphism cards
+
+5. Why Choose Us
+   - Icons + animations
+   - Trust, Innovation, Sustainability, Growth
+
+6. Awards & Recognition Preview
+   - Minimal luxury section with gold accents
+
+7. Call To Action
+   - "Let’s Build Your Future Together"
+
+---
+
+### 🏢 ABOUT US PAGE
+
+Include:
+- Founder(s) details (with photo placeholders)
+- Vision statement (use provided images style)
+- Mission statement
+- Company story timeline (animated)
+
+---
+
+### 🛠 SERVICES PAGE
+
+Create structured sections:
+- Real Estate Development
+- Infrastructure & Bridge Construction
+- Investment Consulting
+- Land Development
+
+Each with:
+- Icons
+- Short description
+- Subtle animations
+
+---
+
+### 🏗 PROJECTS PAGE
+
+Categorize into:
+- Running Projects
+- Completed Projects
+- Upcoming Projects
+
+Features:
+- Filter system
+- Image-heavy layout
+- Hover animations
+- Project detail pages (optional)
+
+---
+
+### 🏆 AWARDS & RECOGNITION
+
+- Timeline or grid layout
+- Gold-accent design
+- Minimal and premium
+
+---
+
+### 📞 CONTACT PAGE
+
+Include:
+- Contact form (Name, Email, Phone, Message)
+- Google Map integration
+- Office address
+- Call & WhatsApp buttons
+
+---
+
+### ✨ ANIMATIONS & INTERACTIONS
+
+- Smooth scrolling
+- Fade-in on scroll
+- Parallax effects
+- Hover lift effects on cards
+- Micro-interactions on buttons
+- Video autoplay with overlay
+- Sticky navbar with transparency
+
+---
+
+### 📱 RESPONSIVENESS
+
+- Fully responsive for mobile, tablet, desktop
+- Mobile-friendly navigation (hamburger menu)
+
+---
+
+### ⚡ EXTRA FEATURES
+
+- SEO optimized structure
+- Fast loading
+- Clean UI hierarchy
+- Accessibility friendly
+
+---
+
+### 🎯 FINAL OUTPUT EXPECTATION
+
+Generate a fully designed, visually stunning, interactive website layout with:
+- Modern UI
+- Smooth animations
+- Premium real estate feel like Lodha-level branding
+- Strong storytelling + visual impact
+
+Ensure the website feels:
+Luxury + Trustworthy + Innovative + Growth-Oriented
