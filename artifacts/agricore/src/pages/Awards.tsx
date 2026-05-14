@@ -96,17 +96,16 @@ export default function Awards() {
                     <div className="bg-white rounded-xl shadow-md border border-border hover:shadow-xl hover:border-secondary/50 transition-all duration-300 relative group overflow-hidden">
 
                       {/* Card image */}
-                      <div className="relative h-44 overflow-hidden">
+                      <div className="relative h-64 bg-[#F0EDE8] flex items-center justify-center overflow-hidden">
                         <img
                           src={award.image}
                           alt={award.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                          className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                           loading="lazy"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                        <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                          <span className="text-3xl font-serif font-bold text-white/60">{award.year}</span>
-                          <award.icon className="w-7 h-7 text-secondary drop-shadow-md" />
+                        <div className="absolute top-3 left-4 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm">
+                          <span className="text-lg font-serif font-bold text-primary">{award.year}</span>
+                          <award.icon className="w-5 h-5 text-secondary" />
                         </div>
                       </div>
 
