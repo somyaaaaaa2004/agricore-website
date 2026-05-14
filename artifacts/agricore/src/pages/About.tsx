@@ -20,7 +20,7 @@ const leaders = [
   {
     name: "Mrs. Savita Patidar",
     role: "Co-Founder & Director",
-    phone: "",
+    phone: "+91 8827784598",
     img: "/leader-savita.jpg",
     imgPos: "[object-position:center_15%]",
     desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
@@ -36,7 +36,7 @@ const leaders = [
   {
     name: "Mr. Kasav Patidar",
     role: "Director — Business Development",
-    phone: "",
+    phone: "+91 6262156464",
     img: "/leader-kasav.jpg",
     imgPos: "object-top",
     desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
