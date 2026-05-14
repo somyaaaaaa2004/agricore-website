@@ -18,12 +18,28 @@ const leaders = [
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
+    name: "Mrs. Savita Patidar",
+    role: "Co-Founder & Director",
+    phone: "",
+    img: "/leader-savita.jpg",
+    imgPos: "[object-position:center_15%]",
+    desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
+  },
+  {
     name: "Mr. Yash Patidar",
     role: "Managing Director",
     phone: "+91 8815151818",
     img: "/leader-yash.jpg",
-    imgPos: "object-top",
+    imgPos: "[object-position:center_18%]",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
+  },
+  {
+    name: "Mr. Kasav Patidar",
+    role: "Director — Business Development",
+    phone: "",
+    img: "/leader-kasav.jpg",
+    imgPos: "object-top",
+    desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
   }
 ];
 
@@ -172,7 +188,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
             {leaders.map((leader, i) => (
               <motion.div
                 key={i}
@@ -195,16 +211,18 @@ export default function About() {
                     <p className="text-secondary text-sm font-semibold mt-1">{leader.role}</p>
                   </div>
                 </div>
-                <div className="p-7">
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">{leader.desc}</p>
-                  <a
-                    href={`tel:${leader.phone.replace(/\s/g, '')}`}
-                    className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-secondary transition-colors"
-                    data-testid={`leader-phone-${i}`}
-                  >
-                    <Phone className="w-4 h-4" />
-                    {leader.phone}
-                  </a>
+                <div className="p-5">
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">{leader.desc}</p>
+                  {leader.phone && (
+                    <a
+                      href={`tel:${leader.phone.replace(/\s/g, '')}`}
+                      className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-secondary transition-colors"
+                      data-testid={`leader-phone-${i}`}
+                    >
+                      <Phone className="w-4 h-4" />
+                      {leader.phone}
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
