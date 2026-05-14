@@ -14,6 +14,7 @@ const leaders = [
     role: "Founder & CEO",
     phone: "+91 9826087491",
     img: "/leader-gagan.jpg",
+    imgPos: "object-center",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
@@ -21,6 +22,7 @@ const leaders = [
     role: "Managing Director",
     phone: "+91 8815151818",
     img: "/leader-yash.jpg",
+    imgPos: "object-top",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   }
 ];
@@ -47,7 +49,7 @@ export default function About() {
               <span className="text-sm font-semibold tracking-widest uppercase text-secondary">Our Story</span>
               <div className="h-px w-8 bg-secondary" />
             </div>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4">About AGRICORE</h1>
+            <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 text-white">About AGRICORE</h1>
             <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light">
               Cultivating wealth and building legacy since our inception.
             </p>
@@ -185,7 +187,7 @@ export default function About() {
                   <img
                     src={leader.img}
                     alt={leader.name}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className={`w-full h-full object-cover ${leader.imgPos} transition-transform duration-500 group-hover:scale-105`}
                     loading="lazy"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 to-transparent pt-10 pb-4 px-5">
