@@ -14,7 +14,7 @@ const leaders = [
     role: "Founder & CEO",
     phone: "+91 9826087491",
     img: "/leader-gagan.jpg",
-    objPos: "center 30%",
+    objPos: "center 10%",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
