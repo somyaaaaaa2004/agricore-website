@@ -181,11 +181,11 @@ export default function About() {
                 className="bg-white rounded-2xl shadow-lg border border-border/40 overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
                 data-testid={`leader-card-${i}`}
               >
-                <div className="relative h-80 bg-[#F0EDE8] flex items-center justify-center overflow-hidden">
+                <div className="relative h-80 overflow-hidden">
                   <img
                     src={leader.img}
                     alt={leader.name}
-                    className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 to-transparent pt-10 pb-4 px-5">
