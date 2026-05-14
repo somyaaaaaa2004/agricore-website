@@ -15,7 +15,8 @@ const leaders = [
     phone: "+91 9826087491",
     img: "/leader-gagan.jpg",
     objPos: "center top",
-    zoom: 1.3,
+    imgTop: "-22%",
+    imgHeight: "144%",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
@@ -24,7 +25,8 @@ const leaders = [
     phone: "+91 8827784598",
     img: "/leader-savita.jpg",
     objPos: "center 18%",
-    zoom: 1,
+    imgTop: "0%",
+    imgHeight: "100%",
     desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
   },
   {
@@ -33,7 +35,8 @@ const leaders = [
     phone: "+91 8815151818",
     img: "/leader-yash.jpg",
     objPos: "center 22%",
-    zoom: 1,
+    imgTop: "0%",
+    imgHeight: "100%",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   },
   {
@@ -42,7 +45,8 @@ const leaders = [
     phone: "+91 6262156464",
     img: "/leader-kasav.jpg",
     objPos: "center 12%",
-    zoom: 1,
+    imgTop: "0%",
+    imgHeight: "100%",
     desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
   }
 ];
@@ -207,8 +211,8 @@ export default function About() {
                   <img
                     src={leader.img}
                     alt={leader.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    style={{ objectPosition: leader.objPos, transform: `scale(${leader.zoom})`, transformOrigin: "center top" }}
+                    className="absolute left-0 right-0 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    style={{ top: leader.imgTop, height: leader.imgHeight, objectPosition: leader.objPos }}
                     loading="lazy"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 to-transparent pt-10 pb-4 px-5">
