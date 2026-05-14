@@ -14,7 +14,7 @@ const leaders = [
     role: "Founder & CEO",
     phone: "+91 9826087491",
     img: "/leader-gagan.jpg",
-    imgPos: "object-center",
+    objPos: "center 30%",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
@@ -22,7 +22,7 @@ const leaders = [
     role: "Co-Founder & Director",
     phone: "+91 8827784598",
     img: "/leader-savita.jpg",
-    imgPos: "[object-position:center_15%]",
+    objPos: "center 18%",
     desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
   },
   {
@@ -30,7 +30,7 @@ const leaders = [
     role: "Managing Director",
     phone: "+91 8815151818",
     img: "/leader-yash.jpg",
-    imgPos: "[object-position:center_18%]",
+    objPos: "center 22%",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   },
   {
@@ -38,7 +38,7 @@ const leaders = [
     role: "Director — Business Development",
     phone: "+91 6262156464",
     img: "/leader-kasav.jpg",
-    imgPos: "object-top",
+    objPos: "center 12%",
     desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
   }
 ];
@@ -196,14 +196,15 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="bg-white rounded-2xl shadow-lg border border-border/40 overflow-hidden group hover:shadow-2xl transition-shadow duration-300"
+                className="bg-white rounded-2xl shadow-lg border border-border/40 overflow-hidden group hover:shadow-2xl transition-shadow duration-300 flex flex-col"
                 data-testid={`leader-card-${i}`}
               >
-                <div className="relative h-80 overflow-hidden">
+                <div className="relative h-72 overflow-hidden shrink-0">
                   <img
                     src={leader.img}
                     alt={leader.name}
-                    className={`w-full h-full object-cover ${leader.imgPos} transition-transform duration-500 group-hover:scale-105`}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    style={{ objectPosition: leader.objPos }}
                     loading="lazy"
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 to-transparent pt-10 pb-4 px-5">
@@ -211,8 +212,8 @@ export default function About() {
                     <p className="text-secondary text-sm font-semibold mt-1">{leader.role}</p>
                   </div>
                 </div>
-                <div className="p-5">
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4">{leader.desc}</p>
+                <div className="p-5 flex flex-col flex-1">
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{leader.desc}</p>
                   {leader.phone && (
                     <a
                       href={`tel:${leader.phone.replace(/\s/g, '')}`}
