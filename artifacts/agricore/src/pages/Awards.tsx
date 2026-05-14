@@ -13,7 +13,7 @@ const awards = [
     organization: "National Real Estate Excellence Awards",
     icon: Trophy,
     desc: "Awarded for outstanding architectural design and sustainable execution at Green Valley Residences.",
-    image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80"
+    image: "/award1.jpg"
   },
   {
     year: "2023",
@@ -21,7 +21,7 @@ const awards = [
     organization: "Construction Week India",
     icon: Star,
     desc: "Recognized for timely completion of complex highway and bridge projects across multiple states.",
-    image: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=800&q=80"
+    image: "/award2.jpg"
   },
   {
     year: "2022",
@@ -29,7 +29,7 @@ const awards = [
     organization: "Safety Council of India",
     icon: ShieldCheck,
     desc: "Honored for maintaining zero-incident records across all major construction sites.",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
+    image: "/award3.jpg"
   },
   {
     year: "2021",
@@ -37,7 +37,7 @@ const awards = [
     organization: "Property Awards Asia",
     icon: Award,
     desc: "Celebrated for rapid growth and commitment to quality in the luxury real estate segment.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
+    image: "/award4.jpg"
   }
 ];
 

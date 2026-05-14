@@ -114,8 +114,15 @@ export default function Contact() {
                     <div>
                       <h3 className="font-bold text-foreground mb-1">Phone Numbers</h3>
                       <a
-                        href="tel:+919826087491"
+                        href="tel:+916262302021"
                         className="block text-muted-foreground hover:text-primary transition-colors text-sm"
+                        data-testid="phone-company"
+                      >
+                        +91 6262302021 — Company
+                      </a>
+                      <a
+                        href="tel:+919826087491"
+                        className="block text-muted-foreground hover:text-primary transition-colors text-sm mt-1"
                         data-testid="phone-1"
                       >
                         +91 9826087491 — Mr. Gagan Kumar Patidar

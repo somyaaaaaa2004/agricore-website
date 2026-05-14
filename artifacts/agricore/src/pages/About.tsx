@@ -13,14 +13,14 @@ const leaders = [
     name: "Mr. Gagan Kumar Patidar",
     role: "Founder & CEO",
     phone: "+91 9826087491",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    img: "/leader-gagan.jpg",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
     name: "Mr. Yash Patidar",
     role: "Managing Director",
     phone: "+91 8815151818",
-    img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    img: "/leader-yash.jpg",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   }
 ];
