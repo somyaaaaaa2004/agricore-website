@@ -112,27 +112,13 @@ export default function Contact() {
                       <Phone className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-foreground mb-1">Phone Numbers</h3>
+                      <h3 className="font-bold text-foreground mb-1">Contact Number</h3>
                       <a
                         href="tel:+916262302021"
                         className="block text-muted-foreground hover:text-primary transition-colors text-sm"
                         data-testid="phone-company"
                       >
-                        +91 6262302021 — Company
-                      </a>
-                      <a
-                        href="tel:+919826087491"
-                        className="block text-muted-foreground hover:text-primary transition-colors text-sm mt-1"
-                        data-testid="phone-1"
-                      >
-                        +91 9826087491 — Mr. Gagan Kumar Patidar
-                      </a>
-                      <a
-                        href="tel:+918815151818"
-                        className="block text-muted-foreground hover:text-primary transition-colors text-sm mt-1"
-                        data-testid="phone-2"
-                      >
-                        +91 8815151818 — Mr. Yash Patidar
+                        +91 6262302021
                       </a>
                     </div>
                   </div>
@@ -186,28 +172,16 @@ export default function Contact() {
                   <h3 className="font-bold text-foreground">Chat with us on WhatsApp</h3>
                 </div>
                 <p className="text-sm text-muted-foreground mb-4">Get instant answers to your real estate queries.</p>
-                <div className="space-y-3">
-                  <a
-                    href="https://wa.me/919826087491"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="whatsapp-1"
-                  >
-                    <Button className="w-full bg-[#25D366] hover:bg-[#25D366]/90 text-white gap-2 text-sm">
-                      <MessageCircle className="w-4 h-4" /> +91 9826087491
-                    </Button>
-                  </a>
-                  <a
-                    href="https://wa.me/918815151818"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="whatsapp-2"
-                  >
-                    <Button className="w-full bg-[#25D366] hover:bg-[#25D366]/90 text-white gap-2 text-sm">
-                      <MessageCircle className="w-4 h-4" /> +91 8815151818
-                    </Button>
-                  </a>
-                </div>
+                <a
+                  href="https://wa.me/916262302021"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="whatsapp-company"
+                >
+                  <Button className="w-full bg-[#25D366] hover:bg-[#25D366]/90 text-white gap-2 text-sm">
+                    <MessageCircle className="w-5 h-5" /> Chat on WhatsApp
+                  </Button>
+                </a>
               </div>
             </motion.div>
 
