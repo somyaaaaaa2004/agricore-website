@@ -332,6 +332,16 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* Developer Credit — Contact page only */}
+      <div className="py-4 text-center bg-[#F5F3EE]">
+        <p
+          className="text-[11px] tracking-widest transition-all duration-300 opacity-25 hover:opacity-70 hover:text-secondary cursor-default select-none"
+          style={{ color: "#a8976a" }}
+        >
+          Designed &amp; Developed by Bhavay Wadhwa
+        </p>
+      </div>
+
     </div>
   );
 }
