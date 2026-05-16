@@ -13,28 +13,28 @@ const leaders = [
     name: "Mr. Ajay Tiwari",
     role: "Managing Director",
     phone: "",
-    bgPos: "100% top",
+    imgLeft: "-300%",
     desc: "A seasoned real estate strategist with decades of experience leading landmark developments across Madhya Pradesh. Mr. Ajay Tiwari drives AGRICORE's overarching vision, ensuring every initiative upholds the highest standards of quality, trust, and long-term value creation."
   },
   {
     name: "Mr. Abhishek Tiwari",
     role: "Director",
     phone: "",
-    bgPos: "66.67% top",
+    imgLeft: "-200%",
     desc: "A results-driven professional specialising in project execution, client acquisition, and investment strategy. Mr. Abhishek Tiwari leads high-value transactions and ensures that each project milestone is met with precision, transparency, and client-first commitment."
   },
   {
     name: "Mr. Janeway Singh",
     role: "Director",
     phone: "",
-    bgPos: "33.33% top",
+    imgLeft: "-100%",
     desc: "An astute business leader with a deep understanding of land acquisition, regulatory compliance, and infrastructure development. Mr. Janeway Singh champions AGRICORE's expansion into new territories with disciplined oversight and strategic foresight."
   },
   {
     name: "Mrs. Shivani Tiwari",
     role: "Director",
     phone: "",
-    bgPos: "0% top",
+    imgLeft: "0%",
     desc: "A dynamic and accomplished leader who steers AGRICORE's corporate affairs, stakeholder relations, and brand positioning. Mrs. Shivani Tiwari brings sharp business acumen and an unwavering commitment to excellence in every dimension of the organisation."
   }
 ];
@@ -196,16 +196,14 @@ export default function About() {
                 data-testid={`leader-card-${i}`}
               >
                 <div className="relative h-80 overflow-hidden shrink-0">
-                  <div
-                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
-                    style={{
-                      backgroundImage: "url('/team-composite.png')",
-                      backgroundSize: "400% auto",
-                      backgroundPosition: leader.bgPos,
-                      backgroundRepeat: "no-repeat"
-                    }}
+                  <img
+                    src="/team-composite.png"
+                    alt={leader.name}
+                    className="absolute top-0 h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    style={{ width: "400%", left: leader.imgLeft }}
+                    loading="lazy"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 to-transparent pt-12 pb-4 px-5">
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent pt-16 pb-4 px-5">
                     <p className="text-white font-serif font-bold text-xl leading-tight">{leader.name}</p>
                     <p className="text-secondary text-sm font-semibold mt-1">{leader.role}</p>
                   </div>

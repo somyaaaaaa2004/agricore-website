@@ -1,18 +1,13 @@
 import { motion } from "framer-motion";
 import { Trophy, Star, ShieldCheck, Award } from "lucide-react";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-};
-
 const awards = [
   {
     year: "2024",
     title: "Best Premium Residential Project",
     organization: "National Real Estate Excellence Awards",
     icon: Trophy,
-    desc: "Awarded for outstanding architectural design and sustainable execution at Green Valley Residences.",
+    desc: "Awarded for outstanding architectural design and sustainable execution at Green Valley Residences — a landmark development redefining luxury living in central India.",
     image: "/award1.jpg"
   },
   {
@@ -20,7 +15,7 @@ const awards = [
     title: "Infrastructure Development Firm of the Year",
     organization: "Construction Week India",
     icon: Star,
-    desc: "Recognized for timely completion of complex highway and bridge projects across multiple states.",
+    desc: "Recognized for the timely and precise completion of complex highway and bridge projects across multiple states, setting new benchmarks in infrastructure delivery.",
     image: "/award2.jpg"
   },
   {
@@ -28,7 +23,7 @@ const awards = [
     title: "Excellence in Safety Standards",
     organization: "Safety Council of India",
     icon: ShieldCheck,
-    desc: "Honored for maintaining zero-incident records across all major construction sites.",
+    desc: "Honored for maintaining flawless zero-incident records across all major construction sites, demonstrating an unwavering commitment to worker safety and site excellence.",
     image: "/award3.jpg"
   },
   {
@@ -36,7 +31,7 @@ const awards = [
     title: "Emerging Developer of the Year",
     organization: "Property Awards Asia",
     icon: Award,
-    desc: "Celebrated for rapid growth and commitment to quality in the luxury real estate segment.",
+    desc: "Celebrated for AGRICORE's rapid ascent and consistent quality delivery in the premium real estate segment, earning national recognition within just a few years of inception.",
     image: "/award4.jpg"
   }
 ];
@@ -72,64 +67,78 @@ export default function Awards() {
         </div>
       </section>
 
-      {/* Timeline */}
+      {/* Awards — alternating image / text layout */}
       <section className="py-24 px-4 bg-[#F5F3EE]">
-        <div className="container mx-auto max-w-5xl">
-          <div className="relative">
-            {/* Center line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-secondary/30 md:-translate-x-1/2" />
+        <div className="container mx-auto max-w-5xl space-y-20">
+          {awards.map((award, index) => {
+            const isEven = index % 2 === 0;
+            const ImageCard = (
+              <motion.div
+                initial={{ opacity: 0, x: isEven ? -40 : 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.65, ease: "easeOut" }}
+                className="w-full md:w-1/2 shrink-0"
+              >
+                <div
+                  className="relative overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.14)] hover:shadow-[0_18px_50px_rgba(201,166,70,0.22)] hover:-translate-y-1 transition-all duration-400 group"
+                  style={{ borderRadius: 24 }}
+                >
+                  {/* Aspect ratio 4:5 portrait */}
+                  <div className="aspect-[4/5]">
+                    <img
+                      src={award.image}
+                      alt={award.title}
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                  {/* Subtle gold border overlay */}
+                  <div className="absolute inset-0 rounded-[24px] ring-1 ring-secondary/30 pointer-events-none" />
+                </div>
+              </motion.div>
+            );
 
-            <div className="space-y-14">
-              {awards.map((award, index) => {
-                const isLeft = index % 2 === 0;
-                return (
-                  <motion.div
-                    key={index}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-50px" }}
-                    variants={fadeInUp}
-                    className={`relative flex flex-col md:flex-row gap-8 items-center ${isLeft ? 'md:flex-row-reverse' : ''}`}
-                  >
-                    {/* Timeline dot */}
-                    <div className="absolute left-4 md:left-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-[#F5F3EE] md:-translate-x-1/2 z-10 shadow-md" />
+            const TextBlock = (
+              <motion.div
+                initial={{ opacity: 0, x: isEven ? 40 : -40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.65, ease: "easeOut", delay: 0.1 }}
+                className={`w-full md:w-1/2 flex flex-col justify-center ${isEven ? 'md:pl-12' : 'md:pr-12'}`}
+              >
+                {/* Year + Icon */}
+                <div className="flex items-center gap-3 mb-4">
+                  <award.icon className="w-6 h-6 text-secondary" />
+                  <span className="text-4xl font-serif font-bold text-secondary/70 leading-none">{award.year}</span>
+                </div>
+                {/* Divider */}
+                <div className="h-px w-12 bg-secondary/50 mb-6" />
+                {/* Title */}
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-3 leading-snug">
+                  {award.title}
+                </h2>
+                {/* Organization */}
+                <p className="text-xs font-bold tracking-widest uppercase text-secondary mb-4">
+                  {award.organization}
+                </p>
+                {/* Description */}
+                <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                  {award.desc}
+                </p>
+              </motion.div>
+            );
 
-                    <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>
-                      <div
-                        className="bg-white rounded-3xl overflow-hidden border border-secondary/20 shadow-[0_10px_30px_rgba(0,0,0,0.10)] hover:shadow-[0_16px_40px_rgba(201,166,70,0.22)] hover:border-secondary/50 hover:-translate-y-1 transition-all duration-400 relative group"
-                        style={{ borderRadius: 24 }}
-                      >
-                        {/* Card image — full cover */}
-                        <div className="relative h-72 overflow-hidden">
-                          <img
-                            src={award.image}
-                            alt={award.title}
-                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                            loading="lazy"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
-                          {/* Year + icon overlay */}
-                          <div className={`absolute bottom-4 px-5 flex items-center gap-2 ${isLeft ? 'left-0' : 'right-0'}`}>
-                            <span className="text-3xl font-serif font-bold text-white/80 drop-shadow">{award.year}</span>
-                            <award.icon className="w-7 h-7 text-secondary drop-shadow-lg" />
-                          </div>
-                        </div>
-
-                        {/* Card content */}
-                        <div className={`p-7 ${isLeft ? 'text-left' : 'text-right'}`}>
-                          <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2 leading-snug">{award.title}</h3>
-                          <p className="text-sm font-semibold tracking-wider text-secondary uppercase mb-3">{award.organization}</p>
-                          <p className="text-muted-foreground leading-relaxed text-sm">{award.desc}</p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="hidden md:block w-1/2" />
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
+            return (
+              <div
+                key={index}
+                className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-0`}
+              >
+                {ImageCard}
+                {TextBlock}
+              </div>
+            );
+          })}
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Send, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, MessageCircle, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -92,6 +92,7 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* Contact Info + Form */}
       <section className="py-16 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
@@ -106,7 +107,6 @@ export default function Contact() {
               <div>
                 <h2 className="text-3xl font-serif font-bold text-primary mb-8">Reach Us Directly</h2>
                 <div className="space-y-6">
-
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-secondary" />
@@ -158,7 +158,6 @@ export default function Contact() {
                       <p className="text-muted-foreground text-sm">Sunday: By Appointment</p>
                     </div>
                   </div>
-
                 </div>
               </div>
             </motion.div>
@@ -252,10 +251,63 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* Social Media Section */}
+      <section className="py-20 px-4 bg-white border-y border-secondary/10">
+        <div className="container mx-auto max-w-xl text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex items-center justify-center gap-4 mb-4">
+              <div className="h-px w-8 bg-secondary" />
+              <span className="text-xs font-bold tracking-widest uppercase text-secondary">Stay Connected</span>
+              <div className="h-px w-8 bg-secondary" />
+            </div>
+            <h2 className="text-3xl font-serif font-bold text-primary mb-3">Connect With AGRICORE</h2>
+            <p className="text-muted-foreground text-sm mb-10">
+              Follow us for project updates, real estate insights, and the latest from AGRICORE.
+            </p>
+
+            <div className="flex items-center justify-center gap-10">
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/916262302021"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-4 group"
+                aria-label="Chat on WhatsApp"
+                data-testid="social-whatsapp"
+              >
+                <div className="w-20 h-20 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center group-hover:bg-[#25D366] group-hover:border-[#25D366] group-hover:shadow-[0_8px_28px_rgba(37,211,102,0.40)] group-hover:scale-110 transition-all duration-300">
+                  <MessageCircle className="w-9 h-9 text-[#25D366] group-hover:text-white transition-colors duration-300" />
+                </div>
+                <span className="text-sm font-semibold text-muted-foreground group-hover:text-[#25D366] transition-colors">WhatsApp</span>
+              </a>
+
+              {/* Instagram */}
+              <a
+                href="https://www.instagram.com/agricorereal"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center gap-4 group"
+                aria-label="Follow on Instagram"
+                data-testid="social-instagram"
+              >
+                <div className="w-20 h-20 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-[#f09433] group-hover:via-[#e6683c] group-hover:to-[#bc1888] group-hover:border-transparent group-hover:shadow-[0_8px_28px_rgba(188,24,136,0.35)] group-hover:scale-110 transition-all duration-300">
+                  <Instagram className="w-9 h-9 text-pink-500 group-hover:text-white transition-colors duration-300" />
+                </div>
+                <span className="text-sm font-semibold text-muted-foreground group-hover:text-pink-500 transition-colors">Instagram</span>
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Google Map */}
       <section className="py-16 px-4 bg-[#F5F3EE]">
         <div className="container mx-auto max-w-6xl">
-          {/* Label card */}
           <div className="flex items-center gap-4 mb-6">
             <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
               <MapPin className="w-5 h-5 text-white" />
@@ -265,7 +317,6 @@ export default function Contact() {
               <p className="text-muted-foreground text-sm">613 Apollo Premier, Indore, Madhya Pradesh</p>
             </div>
           </div>
-          {/* Embedded map */}
           <div className="w-full rounded-2xl overflow-hidden shadow-xl border border-secondary/20" style={{ height: 400 }}>
             <iframe
               title="AGRICORE Office Location"
