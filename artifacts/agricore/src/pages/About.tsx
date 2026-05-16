@@ -13,28 +13,28 @@ const leaders = [
     name: "Mr. Gagan Kumar Patidar",
     role: "Managing Director",
     phone: "+91 9826087491",
-    panX: "-75%",
+    bgPos: "95% 22%",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
     name: "Mr. Yash Patidar",
     role: "Director",
     phone: "+91 8815151818",
-    panX: "-50%",
+    bgPos: "65% 22%",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   },
   {
     name: "Mr. Kasav Patidar",
     role: "Director",
     phone: "+91 6262156464",
-    panX: "-25%",
+    bgPos: "35% 22%",
     desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
   },
   {
     name: "Mrs. Savita Patidar",
     role: "Director",
     phone: "+91 8827784598",
-    panX: "0%",
+    bgPos: "5% 22%",
     desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
   }
 ];
@@ -170,7 +170,7 @@ export default function About() {
       </section>
 
       {/* Leadership Section */}
-      <section className="py-24 bg-background">
+      <section id="leadership" className="py-24 bg-background">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-4 mb-4">
@@ -192,33 +192,32 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="bg-white rounded-2xl shadow-xl border border-secondary/30 overflow-hidden group hover:shadow-2xl transition-all duration-300 flex flex-col"
+                className="bg-white rounded-2xl shadow-xl border border-secondary/30 overflow-hidden group hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 data-testid={`leader-card-${i}`}
               >
-                <div className="relative h-80 overflow-hidden shrink-0" style={{ borderRadius: "24px 24px 0 0" }}>
-                  {/* Wrapper slides the composite to reveal the correct portrait */}
-                  <div
-                    className="absolute top-0 left-0 h-full transition-transform duration-500 group-hover:scale-105"
-                    style={{ width: "400%", transform: `translateX(${leader.panX})` }}
-                  >
-                    <img
-                      src="/team-composite.png"
-                      alt={leader.name}
-                      className="block w-full h-full object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 via-primary/10 to-transparent pt-16 pb-4 px-5">
-                    <p className="text-white font-serif font-bold text-xl leading-tight">{leader.name}</p>
-                    <p className="text-secondary text-sm font-semibold mt-1">{leader.role}</p>
-                  </div>
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{leader.desc}</p>
+                {/* Portrait — background-image zoomed 500% with precise 2D positioning */}
+                <div
+                  className="shrink-0 transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    height: 340,
+                    borderRadius: "16px 16px 0 0",
+                    backgroundImage: "url('/team-composite.png')",
+                    backgroundSize: "500% auto",
+                    backgroundPosition: leader.bgPos,
+                    backgroundRepeat: "no-repeat",
+                  }}
+                />
+
+                {/* Text below image */}
+                <div className="px-5 pt-4 pb-5 flex flex-col flex-1 border-t border-secondary/20">
+                  <p className="font-serif font-bold text-primary text-lg leading-snug">{leader.name}</p>
+                  <p className="text-secondary text-xs font-bold tracking-widest uppercase mt-1 mb-3">{leader.role}</p>
+                  <div className="h-px w-8 bg-secondary/40 mb-3" />
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1">{leader.desc}</p>
                   {leader.phone && (
                     <a
                       href={`tel:${leader.phone.replace(/\s/g, '')}`}
-                      className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-secondary transition-colors"
+                      className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-secondary transition-colors mt-4"
                       data-testid={`leader-phone-${i}`}
                     >
                       <Phone className="w-4 h-4" />
