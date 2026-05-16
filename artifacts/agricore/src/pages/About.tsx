@@ -10,44 +10,32 @@ const fadeInUp = {
 
 const leaders = [
   {
-    name: "Mr. Gagan Kumar Patidar",
-    role: "Founder & CEO",
-    phone: "+91 9826087491",
-    img: "/leader-gagan.jpg",
-    objPos: "center top",
-    imgTop: "-22%",
-    imgHeight: "144%",
-    desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
-  },
-  {
-    name: "Mrs. Savita Patidar",
-    role: "Co-Founder & Director",
-    phone: "+91 8827784598",
-    img: "/leader-savita.jpg",
-    objPos: "center 18%",
-    imgTop: "0%",
-    imgHeight: "100%",
-    desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
-  },
-  {
-    name: "Mr. Yash Patidar",
+    name: "Mr. Ajay Tiwari",
     role: "Managing Director",
-    phone: "+91 8815151818",
-    img: "/leader-yash.jpg",
-    objPos: "center 22%",
-    imgTop: "0%",
-    imgHeight: "100%",
-    desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
+    phone: "",
+    bgPos: "100% center",
+    desc: "A seasoned real estate strategist with decades of experience leading landmark developments across Madhya Pradesh. Mr. Ajay Tiwari drives AGRICORE's overarching vision, ensuring every initiative upholds the highest standards of quality, trust, and long-term value creation."
   },
   {
-    name: "Mr. Kasav Patidar",
-    role: "Director — Business Development",
-    phone: "+91 6262156464",
-    img: "/leader-kasav.jpg",
-    objPos: "center 12%",
-    imgTop: "0%",
-    imgHeight: "100%",
-    desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
+    name: "Mr. Abhishek Tiwari",
+    role: "Director",
+    phone: "",
+    bgPos: "66.67% center",
+    desc: "A results-driven professional specialising in project execution, client acquisition, and investment strategy. Mr. Abhishek Tiwari leads high-value transactions and ensures that each project milestone is met with precision, transparency, and client-first commitment."
+  },
+  {
+    name: "Mr. Janeway Singh",
+    role: "Director",
+    phone: "",
+    bgPos: "33.33% center",
+    desc: "An astute business leader with a deep understanding of land acquisition, regulatory compliance, and infrastructure development. Mr. Janeway Singh champions AGRICORE's expansion into new territories with disciplined oversight and strategic foresight."
+  },
+  {
+    name: "Mrs. Shivani Tiwari",
+    role: "Director",
+    phone: "",
+    bgPos: "0% center",
+    desc: "A dynamic and accomplished leader who steers AGRICORE's corporate affairs, stakeholder relations, and brand positioning. Mrs. Shivani Tiwari brings sharp business acumen and an unwavering commitment to excellence in every dimension of the organisation."
   }
 ];
 
@@ -204,18 +192,20 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="bg-white rounded-2xl shadow-lg border border-border/40 overflow-hidden group hover:shadow-2xl transition-shadow duration-300 flex flex-col"
+                className="bg-white rounded-2xl shadow-xl border border-secondary/30 overflow-hidden group hover:shadow-2xl transition-all duration-300 flex flex-col"
                 data-testid={`leader-card-${i}`}
               >
-                <div className="relative h-72 overflow-hidden shrink-0">
-                  <img
-                    src={leader.img}
-                    alt={leader.name}
-                    className="absolute left-0 right-0 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    style={{ top: leader.imgTop, height: leader.imgHeight, objectPosition: leader.objPos }}
-                    loading="lazy"
+                <div className="relative h-80 overflow-hidden shrink-0">
+                  <div
+                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+                    style={{
+                      backgroundImage: "url('/team-composite.png')",
+                      backgroundSize: "400% auto",
+                      backgroundPosition: leader.bgPos,
+                      backgroundRepeat: "no-repeat"
+                    }}
                   />
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/85 to-transparent pt-10 pb-4 px-5">
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary/90 to-transparent pt-12 pb-4 px-5">
                     <p className="text-white font-serif font-bold text-xl leading-tight">{leader.name}</p>
                     <p className="text-secondary text-sm font-semibold mt-1">{leader.role}</p>
                   </div>
