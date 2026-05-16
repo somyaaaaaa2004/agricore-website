@@ -84,12 +84,12 @@ export default function Awards() {
                   className="relative overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.14)] hover:shadow-[0_18px_50px_rgba(201,166,70,0.22)] hover:-translate-y-1 transition-all duration-400 group"
                   style={{ borderRadius: 24 }}
                 >
-                  {/* Aspect ratio 4:5 portrait */}
-                  <div className="aspect-[4/5]">
+                    <div style={{ height: 320 }}>
                     <img
                       src={award.image}
                       alt={award.title}
                       className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      style={{ display: "block" }}
                       loading="lazy"
                     />
                   </div>
