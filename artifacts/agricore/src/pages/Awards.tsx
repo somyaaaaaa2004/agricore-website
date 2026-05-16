@@ -45,7 +45,7 @@ export default function Awards() {
   return (
     <div className="w-full pt-20 min-h-screen">
 
-      {/* Hero with uploaded background image */}
+      {/* Hero */}
       <section className="relative py-28 px-4 overflow-hidden">
         <img
           src="/awards-bg.png"
@@ -77,60 +77,63 @@ export default function Awards() {
         <div className="container mx-auto max-w-5xl">
           <div className="relative">
             {/* Center line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-1/2" />
+            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-secondary/30 md:-translate-x-1/2" />
 
-            <div className="space-y-12">
-              {awards.map((award, index) => (
-                <motion.div
-                  key={index}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-50px" }}
-                  variants={fadeInUp}
-                  className={`relative flex flex-col md:flex-row gap-8 items-center ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}
-                >
-                  {/* Timeline dot */}
-                  <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-secondary border-4 border-[#F5F3EE] md:-translate-x-1/2 z-10" />
+            <div className="space-y-14">
+              {awards.map((award, index) => {
+                const isLeft = index % 2 === 0;
+                return (
+                  <motion.div
+                    key={index}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-50px" }}
+                    variants={fadeInUp}
+                    className={`relative flex flex-col md:flex-row gap-8 items-center ${isLeft ? 'md:flex-row-reverse' : ''}`}
+                  >
+                    {/* Timeline dot */}
+                    <div className="absolute left-4 md:left-1/2 w-5 h-5 rounded-full bg-secondary border-4 border-[#F5F3EE] md:-translate-x-1/2 z-10 shadow-md" />
 
-                  <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${index % 2 === 0 ? 'md:text-left md:pr-12' : 'md:text-right md:pl-12'}`}>
-                    <div className="bg-white rounded-xl shadow-md border border-border hover:shadow-xl hover:border-secondary/50 transition-all duration-300 relative group overflow-hidden">
+                    <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>
+                      <div
+                        className="bg-white rounded-3xl overflow-hidden border border-secondary/20 shadow-[0_10px_30px_rgba(0,0,0,0.10)] hover:shadow-[0_16px_40px_rgba(201,166,70,0.22)] hover:border-secondary/50 hover:-translate-y-1 transition-all duration-400 relative group"
+                        style={{ borderRadius: 24 }}
+                      >
+                        {/* Card image — full cover */}
+                        <div className="relative h-72 overflow-hidden">
+                          <img
+                            src={award.image}
+                            alt={award.title}
+                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                            loading="lazy"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent" />
+                          {/* Year + icon overlay */}
+                          <div className={`absolute bottom-4 px-5 flex items-center gap-2 ${isLeft ? 'left-0' : 'right-0'}`}>
+                            <span className="text-3xl font-serif font-bold text-white/80 drop-shadow">{award.year}</span>
+                            <award.icon className="w-7 h-7 text-secondary drop-shadow-lg" />
+                          </div>
+                        </div>
 
-                      {/* Card image */}
-                      <div className="relative h-64 overflow-hidden">
-                        <img
-                          src={award.image}
-                          alt={award.title}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                        <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                          <span className="text-3xl font-serif font-bold text-white/70">{award.year}</span>
-                          <award.icon className="w-7 h-7 text-secondary drop-shadow-md" />
+                        {/* Card content */}
+                        <div className={`p-7 ${isLeft ? 'text-left' : 'text-right'}`}>
+                          <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2 leading-snug">{award.title}</h3>
+                          <p className="text-sm font-semibold tracking-wider text-secondary uppercase mb-3">{award.organization}</p>
+                          <p className="text-muted-foreground leading-relaxed text-sm">{award.desc}</p>
                         </div>
                       </div>
-
-                      {/* Card content */}
-                      <div className="p-7">
-                        {/* Decorative accent */}
-                        <div className="absolute top-0 right-0 w-16 h-16 bg-secondary/10 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150" />
-
-                        <h3 className="text-xl md:text-2xl font-serif font-bold text-primary mb-2">{award.title}</h3>
-                        <p className="text-sm font-semibold tracking-wider text-secondary uppercase mb-3">{award.organization}</p>
-                        <p className="text-muted-foreground leading-relaxed text-sm">{award.desc}</p>
-                      </div>
                     </div>
-                  </div>
 
-                  <div className="hidden md:block w-1/2" />
-                </motion.div>
-              ))}
+                    <div className="hidden md:block w-1/2" />
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured in section */}
+      {/* Featured in */}
       <section className="py-20 bg-white border-t border-border">
         <div className="container mx-auto px-4 text-center">
           <h3 className="text-sm font-semibold tracking-widest text-muted-foreground uppercase mb-10">Trusted & Featured By</h3>

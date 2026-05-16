@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Mail, MapPin, Phone, Instagram } from "lucide-react";
+import { Mail, MapPin, Phone, Instagram, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
@@ -22,6 +22,30 @@ export function Footer() {
               Cultivating wealth through visionary spaces. Premium real estate development, infrastructure construction, and investment consulting across India.
             </p>
             <p className="text-secondary text-sm font-medium italic">"Cultivating Wealth."</p>
+
+            {/* Social icons */}
+            <div className="flex items-center gap-3 mt-1">
+              <a
+                href="https://wa.me/916262302021"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366]/20 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all duration-300 hover:scale-110"
+                data-testid="footer-whatsapp"
+              >
+                <MessageCircle className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.instagram.com/agricorereal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-pink-400/20 text-pink-400 hover:bg-gradient-to-br hover:from-pink-500 hover:to-purple-600 hover:text-white transition-all duration-300 hover:scale-110"
+                data-testid="footer-instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -67,36 +91,20 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
                 <span className="text-white/80 text-sm leading-relaxed">
-                  AGRICORE REAL ESTATES PVT. LTD.<br />
+                  613 Apollo Premier, Indore<br />
                   Madhya Pradesh, India
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <a href="tel:+919826087491" className="text-white/80 text-sm hover:text-secondary transition-colors">
-                    +91 9826087491
-                  </a>
-                  <a href="tel:+918815151818" className="text-white/80 text-sm hover:text-secondary transition-colors">
-                    +91 8815151818
-                  </a>
-                </div>
+                <a href="tel:+916262302021" className="text-white/80 text-sm hover:text-secondary transition-colors">
+                  +91 6262302021
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
                 <a href="mailto:agricorerealestates07@gmail.com" className="text-white/80 text-sm hover:text-secondary transition-colors break-all">
                   agricorerealestates07@gmail.com
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <Instagram className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <a
-                  href="https://www.instagram.com/agricorereal"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 text-sm hover:text-secondary transition-colors"
-                >
-                  @agricorereal
                 </a>
               </li>
             </ul>

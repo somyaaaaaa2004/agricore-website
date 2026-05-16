@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Phone, Mail, Clock, Send, MessageCircle, Instagram } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,7 +43,19 @@ export default function Contact() {
   return (
     <div className="w-full pt-20 bg-background min-h-screen">
 
-      {/* Hero with background image */}
+      {/* Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/916262302021"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 hover:shadow-[0_8px_30px_rgba(37,211,102,0.55)] transition-all duration-300"
+        data-testid="whatsapp-float"
+      >
+        <MessageCircle className="w-6 h-6" />
+      </a>
+
+      {/* Hero */}
       <section className="relative py-28 px-4 overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80"
@@ -94,6 +106,7 @@ export default function Contact() {
               <div>
                 <h2 className="text-3xl font-serif font-bold text-primary mb-8">Reach Us Directly</h2>
                 <div className="space-y-6">
+
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center shrink-0">
                       <MapPin className="w-5 h-5 text-secondary" />
@@ -101,7 +114,7 @@ export default function Contact() {
                     <div>
                       <h3 className="font-bold text-foreground mb-1">Registered Office</h3>
                       <p className="text-muted-foreground leading-relaxed text-sm">
-                        AGRICORE REAL ESTATES PVT. LTD.<br />
+                        613 Apollo Premier, Indore<br />
                         Madhya Pradesh, India
                       </p>
                     </div>
@@ -137,23 +150,6 @@ export default function Contact() {
 
                   <div className="flex items-start gap-4">
                     <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center shrink-0">
-                      <Instagram className="w-5 h-5 text-secondary" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-foreground mb-1">Instagram</h3>
-                      <a
-                        href="https://www.instagram.com/agricorereal"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                      >
-                        @agricorereal
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center shrink-0">
                       <Clock className="w-5 h-5 text-secondary" />
                     </div>
                     <div>
@@ -162,26 +158,8 @@ export default function Contact() {
                       <p className="text-muted-foreground text-sm">Sunday: By Appointment</p>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* WhatsApp CTAs */}
-              <div className="bg-[#25D366]/10 p-6 rounded-xl border border-[#25D366]/20">
-                <div className="flex items-center gap-3 mb-3">
-                  <MessageCircle className="w-7 h-7 text-[#25D366]" />
-                  <h3 className="font-bold text-foreground">Chat with us on WhatsApp</h3>
                 </div>
-                <p className="text-sm text-muted-foreground mb-4">Get instant answers to your real estate queries.</p>
-                <a
-                  href="https://wa.me/916262302021"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="whatsapp-company"
-                >
-                  <Button className="w-full bg-[#25D366] hover:bg-[#25D366]/90 text-white gap-2 text-sm">
-                    <MessageCircle className="w-5 h-5" /> Chat on WhatsApp
-                  </Button>
-                </a>
               </div>
             </motion.div>
 
@@ -274,22 +252,35 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Map Placeholder */}
-      <section className="h-[360px] w-full bg-muted relative overflow-hidden">
-        <img
-          src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600&q=80"
-          alt="Map Location"
-          className="w-full h-full object-cover opacity-40"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 flex items-center justify-center flex-col gap-3">
-          <div className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-lg text-center">
-            <MapPin className="w-8 h-8 text-primary mx-auto mb-2" />
-            <p className="font-serif font-bold text-primary text-lg">AGRICORE REAL ESTATES PVT. LTD.</p>
-            <p className="text-muted-foreground text-sm mt-1">Madhya Pradesh, India</p>
+      {/* Google Map */}
+      <section className="py-16 px-4 bg-[#F5F3EE]">
+        <div className="container mx-auto max-w-6xl">
+          {/* Label card */}
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
+              <MapPin className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="font-serif font-bold text-primary text-lg leading-tight">Visit Our Office</p>
+              <p className="text-muted-foreground text-sm">613 Apollo Premier, Indore, Madhya Pradesh</p>
+            </div>
+          </div>
+          {/* Embedded map */}
+          <div className="w-full rounded-2xl overflow-hidden shadow-xl border border-secondary/20" style={{ height: 400 }}>
+            <iframe
+              title="AGRICORE Office Location"
+              src="https://maps.google.com/maps?q=Apollo+Premier+Indore+Madhya+Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>
+
     </div>
   );
 }
