@@ -5,7 +5,7 @@ import { Link } from "wouter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } }
 };
 
 const staggerContainer = {
@@ -20,7 +20,7 @@ const staggerContainer = {
 
 export default function Home() {
   return (
-    <div className="w-full flex flex-col min-h-screen">
+    <div className="w-full flex flex-col min-h-screen overflow-x-hidden">
       {/* Hero Section */}
       <section className="relative h-screen min-h-[600px] w-full overflow-hidden flex items-center justify-center">
         <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -32,7 +32,12 @@ export default function Home() {
             animate={{ scale: 1 }}
             transition={{ duration: 8, ease: "easeOut" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0B3D2E]/60 via-[#0B3D2E]/45 to-[#0B3D2E]/65 z-10" />
+          <div
+            className="absolute inset-0 z-10"
+            style={{
+              background: "linear-gradient(rgba(26,61,102,0.48), rgba(26,61,102,0.58))",
+            }}
+          />
         </div>
 
         <div className="relative z-20 container mx-auto px-4 md:px-6 text-center text-white mt-16">
@@ -53,25 +58,25 @@ export default function Home() {
               variants={fadeInUp}
               className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6 drop-shadow-lg"
             >
-              <span className="bg-gradient-to-r from-[#C9A646] to-[#E6C200] bg-clip-text text-transparent drop-shadow-none [text-shadow:none]">Cultivating Wealth</span> <br />
-              <span className="bg-gradient-to-r from-[#C9A646] to-[#E6C200] bg-clip-text text-transparent font-medium italic text-4xl md:text-6xl lg:text-7xl mt-2 block drop-shadow-none [text-shadow:none]">Through Visionary Spaces</span>
+              <span className="bg-gradient-to-r from-secondary to-[#e2c25a] bg-clip-text text-transparent drop-shadow-none [text-shadow:none]">Cultivating Wealth</span> <br />
+              <span className="bg-gradient-to-r from-secondary to-[#e2c25a] bg-clip-text text-transparent font-medium italic text-4xl md:text-6xl lg:text-7xl mt-2 block drop-shadow-none [text-shadow:none]">Through Visionary Spaces</span>
             </motion.h1>
             
             <motion.p 
               variants={fadeInUp}
-              className="text-lg md:text-xl text-white/90 max-w-2xl mb-10 leading-relaxed font-light drop-shadow-md"
+              className="text-lg md:text-xl text-[#E2E8F0] max-w-2xl mb-10 leading-relaxed font-light drop-shadow-md"
             >
               Where Nature Meets Infrastructure Excellence. We build premium residential, commercial, and vital infrastructure that shapes tomorrow's India.
             </motion.p>
             
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 items-center justify-center w-full">
               <Link href="/projects">
-                <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base bg-primary hover:bg-primary/90 text-white rounded-none">
+                <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-base bg-primary hover:bg-[#264d7a] text-white rounded-none transition-all duration-300 ease-out">
                   Explore Projects
                 </Button>
               </Link>
               <Link href="/contact">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-base border-[#C9A646] text-[#C9A646] hover:bg-[#C9A646] hover:text-white rounded-none bg-transparent">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-base border-secondary text-secondary hover:bg-secondary hover:text-primary rounded-none bg-transparent transition-all duration-300 ease-out">
                   Contact Us
                 </Button>
               </Link>
@@ -96,7 +101,7 @@ export default function Home() {
       </section>
 
       {/* About Preview */}
-      <section className="py-24 bg-[#F5F3EE]">
+      <section className="py-24 bg-[#eef3f9]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -198,39 +203,54 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Vision Parallax */}
-      <section className="relative py-32 overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 w-full h-full">
-          <img 
-            src="https://images.unsplash.com/photo-1590599145008-e4c87d7f4b24?w=1600&q=85" 
-            alt="Modern Construction Site with Cranes"
-            className="w-full h-[120%] object-cover object-center -mt-[10%]"
-            style={{ transform: "translateY(0)" }} // A real parallax would use framer-motion useScroll
-          />
-          <div className="absolute inset-0 bg-primary/70 mix-blend-multiply" />
-        </div>
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <motion.h2 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl md:text-6xl font-serif font-bold mb-6 leading-tight"
+      {/* Vision — full-width cinematic hero (background-image cover) */}
+      <section
+        className="relative left-1/2 flex h-[85vh] min-h-[85vh] w-screen max-w-none -translate-x-1/2 items-center justify-center overflow-hidden p-0 m-0 border-0"
+        style={{
+          width: "100vw",
+          backgroundImage: "url('/home-vision-bg.png?v=2')",
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
+          backgroundRepeat: "no-repeat",
+        }}
+        aria-label="Building Tomorrow's India Today"
+      >
+        <motion.div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(rgba(26,61,102,0.42), rgba(26,61,102,0.55))",
+          }}
+          aria-hidden
+        />
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.85, ease: "easeOut" }}
+          className="relative z-10 mx-auto max-w-5xl px-6 text-center"
+        >
+          <h2
+            className="font-serif text-4xl font-bold leading-[1.15] tracking-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] sm:text-5xl md:text-6xl lg:text-7xl"
+            style={{ color: "#d4af37" }}
           >
-            <span className="bg-gradient-to-r from-[#C9A646] to-[#E6C200] bg-clip-text text-transparent">Building Tomorrow's</span> <span className="bg-gradient-to-r from-[#C9A646] to-[#E6C200] bg-clip-text text-transparent italic">India Today</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            Building Tomorrow&apos;s
+            <br />
+            <span className="font-medium italic">India Today</span>
+          </h2>
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="w-24 h-1 bg-secondary mx-auto"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="mx-auto mt-6 h-1 w-24"
+            style={{ backgroundColor: "#d4af37" }}
+            aria-hidden
           />
-        </div>
+        </motion.div>
       </section>
 
       {/* Featured Projects */}
-      <section className="py-24 bg-[#F5F3EE]">
+      <section className="py-24 bg-[#eef3f9]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div className="max-w-2xl">
@@ -272,7 +292,7 @@ export default function Home() {
                     alt={project.title} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d66]/65 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <span className="text-xs font-semibold text-secondary uppercase tracking-widest mb-2">{project.type}</span>
@@ -317,7 +337,7 @@ export default function Home() {
             Whether you're looking for a premium residence, a lucrative investment, or an infrastructure partner, Agricore delivers excellence.
           </p>
           <Link href="/contact">
-            <Button size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-primary/90 text-white rounded-none">
+            <Button size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-[#264d7a] text-white rounded-none transition-all duration-300 ease-out">
               Start a Conversation
             </Button>
           </Link>

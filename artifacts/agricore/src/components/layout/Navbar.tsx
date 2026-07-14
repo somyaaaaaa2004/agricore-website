@@ -30,11 +30,23 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [scrolled]);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setMobileMenuOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const isHome = location === "/" || location === import.meta.env.BASE_URL || location === import.meta.env.BASE_URL + "/";
 
-  const navbarBg = scrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : isHome ? "bg-transparent" : "bg-white/95 backdrop-blur-md shadow-sm";
-  const textColor = scrolled || !isHome ? "text-foreground" : "text-white";
-  const logoColor = scrolled || !isHome ? "text-primary" : "text-white";
+  const isNavyNav = scrolled || !isHome;
+  const navbarBg = isNavyNav
+    ? "bg-[rgba(26,61,102,0.88)] backdrop-blur-md shadow-sm"
+    : "bg-transparent";
+  const textColor = "text-white";
+  const logoColor = "text-white";
 
   return (
     <motion.header
@@ -43,31 +55,35 @@ export function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navbarBg}`}
     >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/">
-            <div className="flex items-center gap-3 cursor-pointer" data-testid="link-home-logo">
+      <div className="container mx-auto w-full max-w-[100%] px-4 sm:px-5 md:px-6">
+        <div className="flex h-20 w-full min-w-0 items-center justify-between gap-3 sm:gap-4">
+          <Link href="/" className="shrink-0 min-w-0">
+            <div className="flex cursor-pointer items-center gap-2 sm:gap-3" data-testid="link-home-logo">
               <img
-                src="/agricore-logo.jpeg"
+                src="/agricore-logo.png"
                 alt="AGRICORE Real Estates Pvt Ltd"
-                className="h-16 w-16 object-contain rounded-md"
+                className="h-16 w-16 shrink-0 object-contain rounded-md"
               />
-              <div className="flex flex-col">
-                <span className={`font-serif font-bold text-lg leading-tight tracking-tight ${scrolled || !isHome ? 'text-primary' : 'text-white'}`}>AGRICORE</span>
-                <span className={`text-[0.6rem] font-medium tracking-widest uppercase ${scrolled || !isHome ? 'text-muted-foreground' : 'text-white/80'}`}>Real Estates Pvt Ltd</span>
+              <div className="flex min-w-0 flex-col">
+                <span className={`font-serif text-lg font-bold leading-tight tracking-tight ${logoColor}`}>
+                  AGRICORE
+                </span>
+                <span className={`text-[0.6rem] font-medium uppercase tracking-widest ${isNavyNav ? "text-white/80" : "text-white/80"}`}>
+                  Real Estates Pvt Ltd
+                </span>
               </div>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          {/* Desktop / large-tablet Nav */}
+          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-4 lg:gap-6 xl:gap-8 lg:flex">
             {navLinks.map((link) => (
-              <Link key={link.name} href={link.href}>
+              <Link key={link.name} href={link.href} className="shrink-0">
                 <span
                   data-testid={`link-nav-${link.name.toLowerCase()}`}
-                  className={`text-sm font-medium transition-colors hover:text-[#C9A646] cursor-pointer ${
+                  className={`cursor-pointer whitespace-nowrap text-sm font-medium transition-all duration-300 ease-out hover:text-secondary ${
                     location === link.href || location === import.meta.env.BASE_URL + link.href
-                      ? "text-[#C9A646] font-semibold"
+                      ? "font-semibold text-secondary"
                       : textColor
                   }`}
                 >
@@ -75,10 +91,10 @@ export function Navbar() {
                 </span>
               </Link>
             ))}
-            <Link href="/contact">
-              <Button 
-                variant={scrolled || !isHome ? "default" : "secondary"} 
-                className={scrolled || !isHome ? "" : "bg-white text-primary hover:bg-white/90"}
+            <Link href="/contact" className="shrink-0">
+              <Button
+                variant="default"
+                className="bg-primary text-white hover:bg-[#264d7a] transition-all duration-300 ease-out hover:scale-[1.02]"
                 data-testid="button-nav-contact"
               >
                 Get in Touch
@@ -86,35 +102,38 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & tablet menu toggle */}
           <button
-            className={`md:hidden p-2 rounded-md ${textColor}`}
+            type="button"
+            className={`shrink-0 rounded-md p-2 lg:hidden ${textColor}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            {mobileMenuOpen ? <X /> : <Menu />}
+            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile & tablet Nav */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-border overflow-hidden"
+            className="border-t border-border bg-white lg:hidden overflow-hidden"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+            <div className="container mx-auto flex max-w-[100%] flex-col gap-1 px-4 py-4 sm:px-5 md:px-6">
               {navLinks.map((link) => (
                 <Link key={link.name} href={link.href}>
                   <span
                     onClick={() => setMobileMenuOpen(false)}
                     data-testid={`link-mobile-nav-${link.name.toLowerCase()}`}
-                    className={`block py-2 text-base font-medium transition-colors hover:text-[#C9A646] ${
+                    className={`block py-2.5 text-base font-medium transition-all duration-300 ease-out hover:text-secondary ${
                       location === link.href || location === import.meta.env.BASE_URL + link.href
-                        ? "text-[#C9A646] font-bold"
+                        ? "font-bold text-secondary"
                         : "text-foreground"
                     }`}
                   >
@@ -122,6 +141,13 @@ export function Navbar() {
                   </span>
                 </Link>
               ))}
+              <div className="pt-2">
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full sm:w-auto" variant="default" data-testid="button-mobile-nav-contact">
+                    Get in Touch
+                  </Button>
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}

@@ -90,7 +90,7 @@ const allProjects = [
 const tabs = ["All", "Running", "Completed", "Upcoming"];
 
 const statusColors: Record<string, string> = {
-  Running: "bg-green-600 text-white",
+  Running: "bg-primary text-white",
   Completed: "bg-primary text-white",
   Upcoming: "bg-secondary text-white"
 };
@@ -106,7 +106,7 @@ export default function Projects() {
     <div className="w-full pt-20 bg-background min-h-screen">
 
       {/* Hero */}
-      <section className="relative py-24 px-4 bg-[#F5F3EE] overflow-hidden">
+      <section className="relative py-24 px-4 bg-[#eef3f9] overflow-hidden">
         <div className="container mx-auto text-center max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -157,7 +157,7 @@ export default function Projects() {
                 className={`px-7 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
                   activeTab === tab
                     ? "bg-primary text-white border-primary shadow-md"
-                    : "bg-white text-foreground border-border hover:border-primary/50 hover:bg-[#F5F3EE]"
+                    : "bg-white text-foreground border-border hover:border-primary/50 hover:bg-[#eef3f9]"
                 }`}
               >
                 {tab}
@@ -235,12 +235,12 @@ export default function Projects() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#F5F3EE] text-center px-4">
+      <section className="py-20 bg-[#eef3f9] text-center px-4">
         <div className="container mx-auto max-w-2xl">
           <h2 className="text-3xl font-serif font-bold text-primary mb-4">Have a Project in Mind?</h2>
           <p className="text-muted-foreground mb-8">Let's discuss how AGRICORE can bring your real estate or infrastructure vision to life.</p>
           <Link href="/contact">
-            <button className="h-14 px-10 text-base bg-primary hover:bg-primary/90 text-white font-semibold transition-colors inline-flex items-center gap-2" data-testid="cta-contact">
+            <button className="h-14 px-10 text-base bg-primary hover:bg-[#264d7a] text-white font-semibold transition-all duration-300 ease-out inline-flex items-center gap-2" data-testid="cta-contact">
               Start a Conversation <ArrowRight className="w-4 h-4" />
             </button>
           </Link>

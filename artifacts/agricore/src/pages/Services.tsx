@@ -5,7 +5,7 @@ import { Link } from "wouter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
 const services = [
@@ -113,7 +113,7 @@ export default function Services() {
   return (
     <div className="w-full pt-20 bg-background">
       {/* Page Hero */}
-      <section className="relative py-24 px-4 overflow-hidden bg-[#F5F3EE]">
+      <section className="relative py-24 px-4 overflow-hidden bg-[#eef3f9]">
         <div className="container mx-auto text-center relative z-10 max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -155,7 +155,7 @@ export default function Services() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1a3d66]/55 to-transparent" />
                   <div className="absolute bottom-4 left-4 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center shadow-md">
                     <service.icon className="w-5 h-5 text-secondary" />
                   </div>
@@ -203,7 +203,12 @@ export default function Services() {
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/70" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(rgba(26,61,102,0.52), rgba(26,61,102,0.62))",
+          }}
+        />
         <div className="relative z-10 container mx-auto px-4 max-w-5xl">
           <div className="text-center mb-14">
             <div className="flex items-center justify-center gap-4 mb-4">
@@ -239,14 +244,14 @@ export default function Services() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="py-24 bg-[#F5F3EE]">
+      <section className="py-24 bg-[#eef3f9]">
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <h2 className="text-4xl font-serif font-bold text-primary mb-6">Need a Custom Solution?</h2>
           <p className="text-lg text-muted-foreground mb-10">
             Our team of experts is ready to discuss your specific real estate or infrastructure requirements. Let's build something extraordinary together.
           </p>
           <Link href="/contact">
-            <Button size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-primary/90 text-white rounded-none shadow-lg" data-testid="cta-contact">
+            <Button size="lg" className="h-14 px-10 text-lg bg-primary hover:bg-[#264d7a] text-white rounded-none shadow-lg transition-all duration-300 ease-out" data-testid="cta-contact">
               Contact Our Experts
             </Button>
           </Link>

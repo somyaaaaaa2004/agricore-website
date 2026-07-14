@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone, Instagram, MessageCircle } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground pt-16 pb-8">
+    <footer className="bg-[#122d4d] text-[#d4dce8] pt-16 pb-8">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
 
@@ -12,13 +12,13 @@ export function Footer() {
             <Link href="/">
               <div className="cursor-pointer" data-testid="link-footer-logo">
                 <img
-                  src="/agricore-logo.jpeg"
+                  src="/agricore-logo.png"
                   alt="AGRICORE Real Estates Pvt Ltd"
                   className="h-16 w-auto object-contain rounded-lg"
                 />
               </div>
             </Link>
-            <p className="text-white/80 text-sm mt-2 leading-relaxed">
+            <p className="text-[#d4dce8] text-sm mt-2 leading-relaxed">
               Cultivating wealth through visionary spaces. Premium real estate development, infrastructure construction, and investment consulting across India.
             </p>
             <p className="text-secondary text-sm font-medium italic">"Cultivating Wealth."</p>
@@ -30,7 +30,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-[#25D366]/20 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-[#1a3d66] text-secondary hover:bg-secondary hover:text-[#1a3d66] transition-all duration-300 ease-out hover:scale-110"
                 data-testid="footer-whatsapp"
               >
                 <MessageCircle className="w-5 h-5" />
@@ -40,7 +40,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 flex items-center justify-center rounded-full bg-pink-400/20 text-pink-400 hover:bg-gradient-to-br hover:from-pink-500 hover:to-purple-600 hover:text-white transition-all duration-300 hover:scale-110"
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-[#1a3d66] text-[#d4dce8] hover:bg-secondary hover:text-[#1a3d66] transition-all duration-300 ease-out hover:scale-110"
                 data-testid="footer-instagram"
               >
                 <Instagram className="w-5 h-5" />
@@ -55,7 +55,7 @@ export function Footer() {
               {['Home', 'About', 'Services', 'Projects', 'Awards', 'Contact'].map((item) => (
                 <li key={item}>
                   <Link href={item === 'Home' ? '/' : `/${item.toLowerCase()}`}>
-                    <span className="text-white/80 hover:text-secondary transition-colors cursor-pointer text-sm" data-testid={`link-footer-${item.toLowerCase()}`}>
+                    <span className="text-[#d4dce8] hover:text-secondary transition-colors cursor-pointer text-sm" data-testid={`link-footer-${item.toLowerCase()}`}>
                       {item}
                     </span>
                   </Link>
@@ -78,7 +78,7 @@ export function Footer() {
                 'Property Management'
               ].map((item) => (
                 <li key={item}>
-                  <span className="text-white/70 text-sm">{item}</span>
+                  <span className="text-[#d4dce8]/90 text-sm">{item}</span>
                 </li>
               ))}
             </ul>
@@ -90,20 +90,20 @@ export function Footer() {
             <ul className="flex flex-col gap-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <span className="text-white/80 text-sm leading-relaxed">
+                <span className="text-[#d4dce8] text-sm leading-relaxed">
                   613 Apollo Premier, Indore<br />
                   Madhya Pradesh, India
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <a href="tel:+916262302021" className="text-white/80 text-sm hover:text-secondary transition-colors">
+                <a href="tel:+916262302021" className="text-[#d4dce8] text-sm hover:text-secondary transition-colors">
                   +91 6262302021
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
-                <a href="mailto:agricorerealestates07@gmail.com" className="text-white/80 text-sm hover:text-secondary transition-colors break-all">
+                <a href="mailto:agricorerealestates07@gmail.com" className="text-[#d4dce8] text-sm hover:text-secondary transition-colors break-all">
                   agricorerealestates07@gmail.com
                 </a>
               </li>
@@ -112,12 +112,12 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/60 text-xs text-center md:text-left">
+          <p className="text-[#d4dce8]/80 text-xs text-center md:text-left">
             &copy; {new Date().getFullYear()} AGRICORE REAL ESTATES PVT. LTD. All rights reserved.
           </p>
           <div className="flex gap-4">
             {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((item) => (
-              <span key={item} className="text-white/60 hover:text-white transition-colors cursor-pointer text-xs">
+              <span key={item} className="text-[#d4dce8]/80 hover:text-white transition-colors cursor-pointer text-xs">
                 {item}
               </span>
             ))}

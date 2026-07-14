@@ -1,41 +1,43 @@
 import { motion } from "framer-motion";
-import { Building2, Map, Users, Target, Award, Phone, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Building2, Map, Users, Target, Award, Phone, ArrowRight, CheckCircle2, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
 };
 
+// team-composite.png is a 4-wide strip: left→right in file ≈ Savita (5%), Kasav (35%), Yash (65%), Gagan (95%).
+// Card order is Gagan → Savita → Yash → Kasav, so each name maps to its slice in the sprite.
 const leaders = [
   {
     name: "Mr. Gagan Kumar Patidar",
-    role: "Managing Director",
+    role: "Founder & CEO",
     phone: "+91 9826087491",
-    bgPos: "95% 22%",
+    bgPos: "95% 25%",
     desc: "A visionary entrepreneur with over 15 years of experience in real estate development, civil engineering, and government infrastructure projects. Mr. Patidar founded AGRICORE with the mission of cultivating wealth through integrity, excellence, and innovation."
   },
   {
+    name: "Mrs. Savita Patidar",
+    role: "Co-Founder & Director",
+    phone: "+91 8827784598",
+    bgPos: "2% 25%",
+    desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
+  },
+  {
     name: "Mr. Yash Patidar",
-    role: "Director",
+    role: "Managing Director",
     phone: "+91 8815151818",
-    bgPos: "65% 22%",
+    bgPos: "65% 18%",
     desc: "A dynamic leader specializing in investment consulting, property management, and turnkey project execution. Mr. Yash Patidar drives AGRICORE's growth strategy and ensures every project is delivered with precision and client satisfaction at its core."
   },
   {
     name: "Mr. Kasav Patidar",
-    role: "Director",
+    role: "Director — Business Development",
     phone: "+91 6262156464",
-    bgPos: "35% 22%",
+    bgPos: "35% 20%",
     desc: "An energetic and forward-thinking professional responsible for expanding AGRICORE's project portfolio and client relationships. Mr. Kasav Patidar leads new venture development with a sharp focus on market opportunities and sustainable growth."
-  },
-  {
-    name: "Mrs. Savita Patidar",
-    role: "Director",
-    phone: "+91 8827784598",
-    bgPos: "5% 22%",
-    desc: "A passionate and astute leader who plays a pivotal role in shaping AGRICORE's corporate culture, stakeholder relations, and strategic growth. Mrs. Savita Patidar brings grace, diligence, and sharp business acumen to every endeavour."
   }
 ];
 
@@ -49,7 +51,12 @@ export default function About() {
           alt="Modern Architecture"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/75 to-primary/55" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(rgba(33, 32, 32, 0.58), rgba(26,61,102,0.58))",
+          }}
+        />
         <div className="relative z-10 text-center text-white px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -62,7 +69,7 @@ export default function About() {
               <div className="h-px w-8 bg-secondary" />
             </div>
             <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 text-white">About AGRICORE</h1>
-            <p className="text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-light">
+            <p className="text-lg md:text-xl text-[#E2E8F0] max-w-2xl mx-auto font-light">
               Cultivating wealth and building legacy since our inception.
             </p>
           </motion.div>
@@ -132,7 +139,7 @@ export default function About() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-24 bg-[#F5F3EE]">
+      <section className="py-24 bg-[#eef3f9]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-serif font-bold text-primary">Our Purpose</h2>
@@ -184,43 +191,42 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl mx-auto items-stretch">
             {leaders.map((leader, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
+                key={leader.name}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="bg-white rounded-2xl shadow-xl border border-secondary/30 overflow-hidden group hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="bg-white rounded-2xl shadow-xl border border-secondary/30 overflow-hidden group hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full"
                 data-testid={`leader-card-${i}`}
               >
-                {/* Portrait — background-image zoomed 500% with precise 2D positioning */}
-                <div
-                  className="shrink-0 transition-transform duration-500 group-hover:scale-105"
-                  style={{
-                    height: 340,
-                    borderRadius: "16px 16px 0 0",
-                    backgroundImage: "url('/team-composite.png')",
-                    backgroundSize: "500% auto",
-                    backgroundPosition: leader.bgPos,
-                    backgroundRepeat: "no-repeat",
-                  }}
-                />
+                {/* Portrait — equal height/width slots, rounded top only (reference layout) */}
+                <div className="relative w-full h-[300px] shrink-0 overflow-hidden rounded-t-2xl bg-muted/30">
+                  <div
+                    className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]"
+                    style={{
+                      backgroundImage: "url('/team-composite.png')",
+                      backgroundSize: "500% auto",
+                      backgroundPosition: leader.bgPos,
+                      backgroundRepeat: "no-repeat",
+                    }}
+                  />
+                </div>
 
-                {/* Text below image */}
-                <div className="px-5 pt-4 pb-5 flex flex-col flex-1 border-t border-secondary/20">
+                <div className="px-5 pt-5 pb-5 flex flex-col flex-1 border-t border-secondary/15">
                   <p className="font-serif font-bold text-primary text-lg leading-snug">{leader.name}</p>
-                  <p className="text-secondary text-xs font-bold tracking-widest uppercase mt-1 mb-3">{leader.role}</p>
-                  <div className="h-px w-8 bg-secondary/40 mb-3" />
-                  <p className="text-muted-foreground text-sm leading-relaxed flex-1">{leader.desc}</p>
+                  <p className="text-secondary text-xs font-bold tracking-widest uppercase mt-1.5">{leader.role}</p>
+                  <div className="h-px w-8 bg-secondary/40 my-3" />
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1 text-left">{leader.desc}</p>
                   {leader.phone && (
                     <a
-                      href={`tel:${leader.phone.replace(/\s/g, '')}`}
+                      href={`tel:${leader.phone.replace(/\s/g, "")}`}
                       className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:text-secondary transition-colors mt-4"
                       data-testid={`leader-phone-${i}`}
                     >
-                      <Phone className="w-4 h-4" />
+                      <Phone className="w-4 h-4 shrink-0" />
                       {leader.phone}
                     </a>
                   )}
@@ -232,9 +238,9 @@ export default function About() {
       </section>
 
       {/* Core Values */}
-      <section className="py-24 bg-[#F5F3EE] text-center">
+      <section className="py-24 bg-[#355478] text-center">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-4xl font-serif font-bold text-primary mb-16">Our Core Values</h2>
+          <h2 className="text-4xl font-serif font-bold text-white mb-16">Our Core Values</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               { title: "Integrity", desc: "Unwavering honesty and transparency in all our dealings." },
@@ -259,17 +265,35 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-primary text-white text-center">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold mb-6">Ready to Partner With Us?</h2>
-          <p className="text-white/80 mb-8 max-w-2xl mx-auto">Discover how AGRICORE can help cultivate your wealth through our premium real estate and infrastructure projects.</p>
-          <Link href="/services">
-            <Button className="bg-white text-primary hover:bg-white/90 h-12 px-8 font-semibold rounded-none" data-testid="explore-services-btn">
-              Explore Our Services <ArrowRight className="ml-2 w-4 h-4" />
-            </Button>
-          </Link>
-        </div>
-      </section>
+      {/* CTA */}
+{/* CTA */}
+<section className="py-10 bg-white mb-5">
+  <div className="container mx-auto px-4 text-center">
+
+    <h2 className="text-3xl md:text-5xl font-serif font-bold text-[#355478] mb-6 leading-tight">
+      Ready to Partner With Us?
+    </h2>
+
+    <p className="text-[#355478] mb-8 max-w-3xl mx-auto font-sans md:text-lg leading-relaxed">
+      Discover how AGRICORE can help cultivate your wealth through our premium
+      real estate and infrastructure projects.
+    </p>
+
+    <div className="flex justify-center">
+      <Link href="/services">
+        <Button
+          className="bg-white text-[#355478] border border-[#355478] hover:bg-[#355478] hover:text-white h-12 px-8 font-semibold rounded-none"
+          data-testid="explore-services-btn"
+        >
+          Explore Our Services
+          <ArrowRight className="ml-2 w-4 h-4" />
+        </Button>
+      </Link>
+    </div>
+
+  </div>
+</section>
+
     </div>
   );
 }

@@ -63,7 +63,12 @@ export default function Contact() {
           className="absolute inset-0 w-full h-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/85 to-primary/60" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(rgba(26,61,102,0.48), rgba(26,61,102,0.58))",
+          }}
+        />
         <div className="relative z-10 container mx-auto text-center max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -76,8 +81,8 @@ export default function Contact() {
               <div className="h-px w-8 bg-secondary" />
             </div>
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">Contact Us</h1>
-            <p className="text-lg text-white/80 leading-relaxed">
-              Whether you're interested in our premium properties, looking for investment opportunities, or seeking an infrastructure partner — we're here to help.
+            <p className="text-lg text-[#E2E8F0] leading-relaxed">
+              Whether you're interested in our premium properties, looking for investment opportunities, or seeking an infrastructure partner â€” we're here to help.
             </p>
           </motion.div>
         </div>
@@ -95,14 +100,14 @@ export default function Contact() {
       {/* Contact Info + Form */}
       <section className="py-16 px-4">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
             {/* Contact Info */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 space-y-8"
+              className="lg:col-span-5"
             >
               <div>
                 <h2 className="text-3xl font-serif font-bold text-primary mb-8">Reach Us Directly</h2>
@@ -131,7 +136,7 @@ export default function Contact() {
                         className="block text-muted-foreground hover:text-primary transition-colors text-sm"
                         data-testid="phone-company"
                       >
-                        +91 6262302021
+                        +91 XXXX-XXX-XXX
                       </a>
                     </div>
                   </div>
@@ -160,6 +165,50 @@ export default function Contact() {
                   </div>
                 </div>
               </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.35 }}
+                className="mt-8 pt-8 border-t border-border"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="h-px w-6 bg-secondary" />
+                  <span className="text-xs font-bold tracking-widest uppercase text-secondary">Stay Connected</span>
+                </div>
+                <h3 className="text-xl font-serif font-bold text-primary mb-2">Connect With AGRICORE</h3>
+                <p className="text-muted-foreground text-sm mb-6">
+                  Follow us for project updates, real estate insights, and the latest from AGRICORE.
+                </p>
+                <div className="flex flex-wrap items-center gap-6">
+                  <a
+                    href="https://wa.me/916262302021"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 group"
+                    aria-label="Chat on WhatsApp"
+                    data-testid="social-whatsapp"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center group-hover:bg-[#25D366] group-hover:border-[#25D366] transition-all duration-300">
+                      <MessageCircle className="w-6 h-6 text-[#25D366] group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-semibold text-muted-foreground group-hover:text-[#25D366] transition-colors">WhatsApp</span>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/agricorereal"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 group"
+                    aria-label="Follow on Instagram"
+                    data-testid="social-instagram"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-[#f09433] group-hover:via-[#e6683c] group-hover:to-[#bc1888] group-hover:border-transparent transition-all duration-300">
+                      <Instagram className="w-6 h-6 text-pink-500 group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-semibold text-muted-foreground group-hover:text-pink-500 transition-colors">Instagram</span>
+                  </a>
+                </div>
+              </motion.div>
             </motion.div>
 
             {/* Form */}
@@ -195,7 +244,7 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel>Phone Number</FormLabel>
                           <FormControl>
-                            <Input placeholder="+91 98765 43210" className="bg-background" {...field} data-testid="input-phone" />
+                            <Input placeholder="+91 XXXX-XXX-XXX" className="bg-background" {...field} data-testid="input-phone" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -238,7 +287,7 @@ export default function Contact() {
 
                   <Button
                     type="submit"
-                    className="w-full h-12 text-base bg-primary hover:bg-primary/90 gap-2"
+                    className="w-full h-12 text-base bg-primary hover:bg-[#264d7a] gap-2 transition-all duration-300 ease-out"
                     data-testid="submit-form"
                   >
                     Send Message <Send className="w-4 h-4" />
@@ -251,62 +300,9 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Social Media Section */}
-      <section className="py-20 px-4 bg-white border-y border-secondary/10">
-        <div className="container mx-auto max-w-xl text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-px w-8 bg-secondary" />
-              <span className="text-xs font-bold tracking-widest uppercase text-secondary">Stay Connected</span>
-              <div className="h-px w-8 bg-secondary" />
-            </div>
-            <h2 className="text-3xl font-serif font-bold text-primary mb-3">Connect With AGRICORE</h2>
-            <p className="text-muted-foreground text-sm mb-10">
-              Follow us for project updates, real estate insights, and the latest from AGRICORE.
-            </p>
-
-            <div className="flex items-center justify-center gap-10">
-              {/* WhatsApp */}
-              <a
-                href="https://wa.me/916262302021"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-4 group"
-                aria-label="Chat on WhatsApp"
-                data-testid="social-whatsapp"
-              >
-                <div className="w-20 h-20 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center group-hover:bg-[#25D366] group-hover:border-[#25D366] group-hover:shadow-[0_8px_28px_rgba(37,211,102,0.40)] group-hover:scale-110 transition-all duration-300">
-                  <MessageCircle className="w-9 h-9 text-[#25D366] group-hover:text-white transition-colors duration-300" />
-                </div>
-                <span className="text-sm font-semibold text-muted-foreground group-hover:text-[#25D366] transition-colors">WhatsApp</span>
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://www.instagram.com/agricorereal"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-4 group"
-                aria-label="Follow on Instagram"
-                data-testid="social-instagram"
-              >
-                <div className="w-20 h-20 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-[#f09433] group-hover:via-[#e6683c] group-hover:to-[#bc1888] group-hover:border-transparent group-hover:shadow-[0_8px_28px_rgba(188,24,136,0.35)] group-hover:scale-110 transition-all duration-300">
-                  <Instagram className="w-9 h-9 text-pink-500 group-hover:text-white transition-colors duration-300" />
-                </div>
-                <span className="text-sm font-semibold text-muted-foreground group-hover:text-pink-500 transition-colors">Instagram</span>
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Google Map */}
-      <section className="py-16 px-4 bg-[#F5F3EE]">
+      <section className="py-16 px-4 bg-[#eef3f9]">
         <div className="container mx-auto max-w-6xl">
           <div className="flex items-center gap-4 mb-6">
             <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
@@ -332,11 +328,11 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Developer Credit — Contact page only */}
-      <div className="py-4 text-center bg-[#F5F3EE]">
+      {/* Developer Credit â€” Contact page only */}
+      <div className="py-4 text-center bg-[#eef3f9]">
         <p
           className="text-[11px] tracking-widest transition-all duration-300 opacity-25 hover:opacity-70 hover:text-secondary cursor-default select-none"
-          style={{ color: "#a8976a" }}
+          style={{ color: "#D4AF37" }}
         >
           Designed &amp; Developed by Bhavay Wadhwa
         </p>
